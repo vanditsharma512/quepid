@@ -1,0 +1,152 @@
+
+> queueless-backend@0.2.0 test
+> node --test test/*.test.js
+
+TAP version 13
+# Subtest: public discovery and roles; no self-assigned admin; unauthorized access rejected
+ok 1 - public discovery and roles; no self-assigned admin; unauthorized access rejected
+  ---
+  duration_ms: 420.056209
+  type: 'test'
+  ...
+# Subtest: guest remote join, idempotent retry, wrong credential, verified check-in, call/start/complete, analytics
+ok 2 - guest remote join, idempotent retry, wrong credential, verified check-in, call/start/complete, analytics
+  ---
+  duration_ms: 40.281122
+  type: 'test'
+  ...
+# Subtest: registered duplicate blocked; travel adjustment and customer cannot self-prioritize
+ok 3 - registered duplicate blocked; travel adjustment and customer cannot self-prioritize
+  ---
+  duration_ms: 16.360267
+  type: 'test'
+  ...
+# Subtest: hospital authorized priority, doctor matching, emergency bypass and family booking
+ok 4 - hospital authorized priority, doctor matching, emergency bypass and family booking
+  ---
+  duration_ms: 28.501626
+  type: 'test'
+  ...
+# Subtest: restaurant capacity matching, smaller group bypass, cleaning, group-size changes
+ok 5 - restaurant capacity matching, smaller group bypass, cleaning, group-size changes
+  ---
+  duration_ms: 29.77611
+  type: 'test'
+  ...
+# Subtest: bank scoped compatible counters and simultaneous call-next cannot double assign
+ok 6 - bank scoped compatible counters and simultaneous call-next cannot double assign
+  ---
+  duration_ms: 22.123785
+  type: 'test'
+  ...
+# Subtest: pause and resume, capacity, no-show scheduler and holds release resource
+ok 7 - pause and resume, capacity, no-show scheduler and holds release resource
+  ---
+  duration_ms: 19.678643
+  type: 'test'
+  ...
+# Subtest: organization onboarding, custom fields, staff creation, approval, public safe display
+ok 8 - organization onboarding, custom fields, staff creation, approval, public safe display
+  ---
+  duration_ms: 133.056623
+  type: 'test'
+  ...
+# Subtest: appointment reserve and conflicting slots, reschedule, cancel; resource-specific schedule
+ok 9 - appointment reserve and conflicting slots, reschedule, cancel; resource-specific schedule
+  ---
+  duration_ms: 17.473158
+  type: 'test'
+  ...
+# Subtest: real-time SSE invalidation sends change and unauthorized subscription rejected
+ok 10 - real-time SSE invalidation sends change and unauthorized subscription rejected
+  ---
+  duration_ms: 12.840049
+  type: 'test'
+  ...
+# Subtest: JSON store serialized concurrency and persistence across restart
+ok 11 - JSON store serialized concurrency and persistence across restart
+  ---
+  duration_ms: 38.182169
+  type: 'test'
+  ...
+# Subtest: all seven legacy source files represented; fixture counts, mappings and missing coverage
+ok 12 - all seven legacy source files represented; fixture counts, mappings and missing coverage
+  ---
+  duration_ms: 33.78604
+  type: 'test'
+  ...
+# Subtest: demo augmentation adds missing services, resources, doctors and group table sizes; no invented live data
+ok 13 - demo augmentation adds missing services, resources, doctors and group table sizes; no invented live data
+  ---
+  duration_ms: 496.80833
+  type: 'test'
+  ...
+# Subtest: invalid cross-tenant reference and duplicate resource claims rejected
+ok 14 - invalid cross-tenant reference and duplicate resource claims rejected
+  ---
+  duration_ms: 3.025185
+  type: 'test'
+  ...
+# Subtest: legacy unsupported credentials are disabled and no raw guest secret imported
+ok 15 - legacy unsupported credentials are disabled and no raw guest secret imported
+  ---
+  duration_ms: 2.801319
+  type: 'test'
+  ...
+# Subtest: Mongo codec preserves IDs, timestamps, enum rules and rejects bad docs
+ok 16 - Mongo codec preserves IDs, timestamps, enum rules and rejects bad docs
+  ---
+  duration_ms: 8.989545
+  type: 'test'
+  ...
+# Subtest: Mongo adapter rejects unmarked database with existing legacy rows
+ok 17 - Mongo adapter rejects unmarked database with existing legacy rows
+  ---
+  duration_ms: 0.697108
+  type: 'test'
+  ...
+# Subtest: Mongo adapter serializes competing writers, atomically commits and rolls back, restart preserves state (driver fake)
+ok 18 - Mongo adapter serializes competing writers, atomically commits and rolls back, restart preserves state (driver fake)
+  ---
+  duration_ms: 20.900829
+  type: 'test'
+  ...
+# Subtest: migrated demo data serves actual REST, staff-only guest reissue, bank service and restaurant lifecycle using Mongo adapter fake
+ok 19 - migrated demo data serves actual REST, staff-only guest reissue, bank service and restaurant lifecycle using Mongo adapter fake
+  ---
+  duration_ms: 642.379938
+  type: 'test'
+  ...
+# Subtest: actual frontend API adapter: discovery, private guest join, stable retry, enriched token and events
+ok 20 - actual frontend API adapter: discovery, private guest join, stable retry, enriched token and events
+  ---
+  duration_ms: 255.446411
+  type: 'test'
+  ...
+# Subtest: staff history, appointment and notification scope; authorized staff can see token, other branch cannot
+ok 21 - staff history, appointment and notification scope; authorized staff can see token, other branch cannot
+  ---
+  duration_ms: 13.962485
+  type: 'test'
+  ...
+# Subtest: customer notifications read operation is ownership scoped; adapter preserves errors
+ok 22 - customer notifications read operation is ownership scoped; adapter preserves errors
+  ---
+  duration_ms: 61.846047
+  type: 'test'
+  ...
+# Subtest: queue builder commits linked resources atomically and rejects cross-tenant/invalid input
+ok 23 - queue builder commits linked resources atomically and rejects cross-tenant/invalid input
+  ---
+  duration_ms: 11.611894
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5292.288279

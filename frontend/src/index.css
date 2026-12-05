@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Quepid design tokens
+   Dusty purple primary · charcoal · gold accent · per-service themes
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Platform brand — Dusty Purple (from the reference palette) */
+  /* Platform brand — dusty purple (from the reference palette) */
+  --color-brand-50: #f6f4fa;
+  --color-brand-100: #ece7f4;
+  --color-brand-200: #d8cee8;
+  --color-brand-300: #bba9d4;
+  --color-brand-400: #9b85bb;
+  --color-brand-500: #7e69a3;
+  --color-brand-600: #68558c;
+  --color-brand-700: #574776;
+  --color-brand-800: #473b60;
+  --color-brand-900: #3b3250;
+
+  /* Gold accent */
+  --color-gold-50: #fffaeb;
+  --color-gold-100: #fdf0c4;
+  --color-gold-200: #fbe08a;
+  --color-gold-300: #f8cd4f;
+  --color-gold-400: #f4bd2c;
+  --color-gold-500: #e2a414;
+  --color-gold-600: #b8860f;
+  --color-gold-700: #8f6810;
+
+  /* Charcoal neutrals */
+  --color-ink-50: #f8f7f9;
+  --color-ink-100: #f0eff2;
+  --color-ink-200: #e4e3e8;
+  --color-ink-300: #cfced6;
+  --color-ink-400: #a09fab;
+  --color-ink-500: #75747f;
+  --color-ink-600: #5a5964;
+  --color-ink-700: #3f3e47;
+  --color-ink-800: #2c2b32;
+  --color-ink-900: #212026;
+  --color-ink-950: #17161b;
+
+  --color-canvas: #f4f2ef;
+  --color-surface: #fcfbfa;
+
+  --color-success-50: #eef7f1;
+  --color-success-500: #3f8f5c;
+  --color-success-700: #2c6a43;
+  --color-warning-50: #fdf6e7;
+  --color-warning-500: #c08a2b;
+  --color-warning-700: #8a5f14;
+  --color-danger-50: #fbefee;
+  --color-danger-500: #c0504d;
+  --color-danger-700: #933634;
+
+  --shadow-card: 0 1px 2px rgb(31 30 35 / 0.04), 0 0 0 1px rgb(31 30 35 / 0.02);
+  --shadow-raised: 0 2px 4px rgb(31 30 35 / 0.04), 0 10px 28px -8px rgb(31 30 35 / 0.12);
+  --shadow-pop: 0 16px 48px -12px rgb(31 30 35 / 0.24), 0 2px 6px rgb(31 30 35 / 0.06);
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+
+  @keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+  --animate-marquee: marquee 38s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink-900);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Per-service themes. Any subtree (or <html>, for whole-page themes)
+   with data-service="…" re-maps colour ramps, surfaces, fonts and
+   radii. Components never branch on the service — they just read tokens.
+------------------------------------------------------------------- */
+
+/* Healthcare — deep forest green, cream, golden yellow (clinical, calm) */
+[data-service="healthcare"] {
+  --color-brand-50: #eef5f2; --color-brand-100: #d7e8e2; --color-brand-200: #b0d1c5; --color-brand-300: #7fb3a2;
+  --color-brand-400: #4f8f7d; --color-brand-500: #2f6f60; --color-brand-600: #22594d; --color-brand-700: #1d4a40;
+  --color-brand-800: #183e36; --color-brand-900: #13332d;
+  --color-gold-50: #fef8e8; --color-gold-100: #fdeec3; --color-gold-200: #fbdc88; --color-gold-300: #f7c751;
+  --color-gold-400: #f2b42d; --color-gold-500: #df9c14; --color-gold-600: #b57c0f; --color-gold-700: #8c5f10;
+  --color-ink-50: #f6f7f4; --color-ink-100: #ecefea; --color-ink-200: #dfe3dc;
+  --color-ink-700: #2f4640; --color-ink-800: #20352f; --color-ink-900: #17302a; --color-ink-950: #12332c;
+  --color-canvas: #f1efe9; --color-surface: #fbfaf6;
+  --theme-font-display: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --theme-display-weight: 600; --theme-display-tracking: -0.025em; --theme-display-style: normal;
+  --radius-card: 14px; --radius-btn: 6px;
+}
+
+/* Restaurants — rust & charcoal with italic serif display (bakery / café) */
+[data-service="restaurants"] {
+  --color-brand-50: #fbf1ed; --color-brand-100: #f5ddd3; --color-brand-200: #eab8a5; --color-brand-300: #da8b6e;
+  --color-brand-400: #c76444; --color-brand-500: #ae4a2b; --color-brand-600: #933a20; --color-brand-700: #7a2f1b;
+  --color-brand-800: #632719; --color-brand-900: #4f2116;
+  --color-gold-50: #fdf6ec; --color-gold-100: #fae8cc; --color-gold-200: #f4cf96; --color-gold-300: #edb565;
+  --color-gold-400: #e49d40; --color-gold-500: #cc8224; --color-gold-600: #a7661a; --color-gold-700: #7f4e17;
+  --color-ink-50: #f8f6f4; --color-ink-100: #f0ece8; --color-ink-200: #e5dfd9;
+  --color-ink-700: #3d3531; --color-ink-800: #2a2421; --color-ink-900: #1f1a18; --color-ink-950: #171311;
+  --color-canvas: #f6f1ec; --color-surface: #fffaf6;
+  --theme-font-display: "Playfair Display", Georgia, serif;
+  --theme-font-accent: "Playfair Display", Georgia, serif; --theme-accent-style: italic;
+  --theme-display-weight: 600; --theme-display-tracking: -0.01em; --theme-display-style: italic;
+  --radius-card: 12px; --radius-btn: 6px;
+}
+
+/* Banks — crisp off-white, bright blue, orange accent, bold sans, pill buttons */
+[data-service="banks"] {
+  --color-brand-50: #eef3ff; --color-brand-100: #dbe5fe; --color-brand-200: #bccffd; --color-brand-300: #8eaefb;
+  --color-brand-400: #5d87f6; --color-brand-500: #3d68ef; --color-brand-600: #2c52d9; --color-brand-700: #2542ae;
+  --color-brand-800: #22398b; --color-brand-900: #20336f;
+  --color-gold-50: #fff6eb; --color-gold-100: #ffe8c9; --color-gold-200: #ffd093; --color-gold-300: #ffb85c;
+  --color-gold-400: #ffa233; --color-gold-500: #f58b0c; --color-gold-600: #cf6f06; --color-gold-700: #a3560a;
+  --color-ink-50: #f7f8fa; --color-ink-100: #eef0f4; --color-ink-200: #e2e5eb;
+  --color-ink-700: #2c313c; --color-ink-800: #1c2028; --color-ink-900: #12151b; --color-ink-950: #0b0d12;
+  --color-canvas: #f3f4f6; --color-surface: #fdfdfe;
+  --theme-font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --theme-display-weight: 800; --theme-display-tracking: -0.035em; --theme-display-style: normal;
+  --radius-card: 22px; --radius-btn: 999px;
+}
+
+/* General services — warm cream, chocolate, burnt orange, cosy café feel */
+[data-service="general"] {
+  --color-brand-50: #fcf3ed; --color-brand-100: #f8e3d5; --color-brand-200: #efc4a8; --color-brand-300: #e29d74;
+  --color-brand-400: #d0784b; --color-brand-500: #b85f33; --color-brand-600: #9c4c28; --color-brand-700: #7f3e23;
+  --color-brand-800: #683420; --color-brand-900: #552c1d;
+  --color-gold-50: #fdf3ea; --color-gold-100: #fbe2cc; --color-gold-200: #f6c49b; --color-gold-300: #f0a265;
+  --color-gold-400: #e8843f; --color-gold-500: #d26a26; --color-gold-600: #ad531d; --color-gold-700: #86411b;
+  --color-ink-50: #faf5f0; --color-ink-100: #f3eae1; --color-ink-200: #e9dccf;
+  --color-ink-700: #4a382c; --color-ink-800: #3a2b22; --color-ink-900: #2f221b; --color-ink-950: #261b15;
+  --color-canvas: #f6ebdf; --color-surface: #fdf6ee;
+  --theme-font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --theme-font-accent: "Lora", Georgia, serif; --theme-accent-style: italic;
+  --theme-display-weight: 800; --theme-display-tracking: -0.04em; --theme-display-style: normal;
+  --radius-card: 20px; --radius-btn: 999px;
+}
+
+/* Theme typography is unlayered on purpose so it wins over utility classes. */
+[data-service] h1,
+[data-service] h2,
+[data-service] .font-display {
+  font-family: var(--theme-font-display);
+  font-weight: var(--theme-display-weight);
+  letter-spacing: var(--theme-display-tracking);
+  font-style: var(--theme-display-style);
+}
+[data-service] .font-accent {
+  font-family: var(--theme-font-accent, inherit);
+  font-style: var(--theme-accent-style, normal);
+}
+html, .bg-mesh, .theme-fade {
+  transition: background-color 0.45s ease, color 0.3s ease;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-ink-100) 0%, var(--color-ink-50) 50%, var(--color-ink-100) 100%);
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Soft gradient mesh behind every page — replaces flat white. */
+@utility bg-mesh {
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(55% 45% at 0% 0%, color-mix(in oklab, var(--color-brand-200) 45%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 100% 0%, color-mix(in oklab, var(--color-gold-200) 40%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 80% 100%, color-mix(in oklab, var(--color-brand-100) 55%, transparent), transparent 70%);
+  background-attachment: fixed;
+}
+
+@utility glass {
+  background-color: color-mix(in oklab, var(--color-surface) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+@utility bg-grid {
+  background-image: linear-gradient(to right, rgb(23 22 27 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(23 22 27 / 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@utility bg-grid-dark {
+  background-image: linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-200) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Per-service accent themes.
+   Any subtree with data-theme="<category>" re-maps the brand scale,
+   so every brand-* utility inside it takes the service colour.
+------------------------------------------------------------------- */
+[data-theme="healthcare"] {
+  --color-brand-50: #eef8f6;
+  --color-brand-100: #d4efea;
+  --color-brand-200: #a9ded5;
+  --color-brand-300: #74c5b8;
+  --color-brand-400: #43a797;
+  --color-brand-500: #2a8c7d;
+  --color-brand-600: #1f7166;
+  --color-brand-700: #1b5b53;
+  --color-brand-800: #194944;
+  --color-brand-900: #173d39;
+}
+[data-theme="banks"] {
+  --color-brand-50: #f0f4fc;
+  --color-brand-100: #dee6f8;
+  --color-brand-200: #c2d0f1;
+  --color-brand-300: #99b0e6;
+  --color-brand-400: #6d8ad8;
+  --color-brand-500: #4f6bc8;
+  --color-brand-600: #3f55ad;
+  --color-brand-700: #35458c;
+  --color-brand-800: #2f3c72;
+  --color-brand-900: #2b355e;
+}
+[data-theme="restaurants"] {
+  --color-brand-50: #fdf5ee;
+  --color-brand-100: #fae6d3;
+  --color-brand-200: #f4cba5;
+  --color-brand-300: #eba872;
+  --color-brand-400: #e0864a;
+  --color-brand-500: #c96c30;
+  --color-brand-600: #a85526;
+  --color-brand-700: #874322;
+  --color-brand-800: #6d3820;
+  --color-brand-900: #5a2f1d;
+}
+/* General services keep the platform's dusty purple. */
+
+@utility focus-glow {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-brand-500) 16%, transparent);
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(color-mix(in oklab, currentColor 14%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* ------------------------------------------------------------------
+   Service backdrops (ServiceBackdrop.jsx). Pure CSS/SVG so they stay
+   cheap; disabled entirely for reduced-motion users.
+------------------------------------------------------------------- */
+.bd-anim { transform-box: fill-box; }
+.bd-dash { stroke-dasharray: 140 1000; animation: bd-dash 3.4s linear infinite; }
+.bd-dash-slow { stroke-dasharray: 90 1000; animation: bd-dash 5.2s linear infinite; }
+.bd-pulse { transform-box: fill-box; transform-origin: center; animation: bd-pulse 2.6s ease-out infinite; }
+.bd-steam { transform-box: fill-box; animation: bd-steam 4.2s ease-in-out infinite; }
+.bd-rise { transform-box: fill-box; animation: bd-rise 9s linear infinite; }
+.bd-bar { transform-box: fill-box; transform-origin: bottom; animation: bd-bar 3.2s ease-in-out infinite; }
+.bd-spin { transform-box: view-box; animation: bd-spin 40s linear infinite; }
+.bd-spin-rev { transform-box: view-box; animation: bd-spin 60s linear infinite reverse; }
+.bd-float { transform-box: fill-box; animation: bd-float 7s ease-in-out infinite; }
+
+@keyframes bd-dash { from { stroke-dashoffset: 1140; } to { stroke-dashoffset: 0; } }
+@keyframes bd-pulse { 0% { transform: scale(0.55); opacity: 0.7; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes bd-steam { 0% { transform: translateY(24px); opacity: 0; } 35% { opacity: 0.85; } 100% { transform: translateY(-70px); opacity: 0; } }
+@keyframes bd-rise { 0% { transform: translateY(40px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-260px); opacity: 0; } }
+@keyframes bd-bar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@keyframes bd-spin { to { transform: rotate(360deg); } }
+@keyframes bd-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-dash, .bd-dash-slow, .bd-pulse, .bd-steam, .bd-rise, .bd-bar, .bd-spin, .bd-spin-rev, .bd-float { animation: none !important; }
+  .bd-steam, .bd-rise { opacity: 0.5; }
+}

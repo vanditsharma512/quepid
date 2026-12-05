@@ -1,0 +1,82 @@
+{
+  "data": "synthetic discrete-event simulation",
+  "seed": 42,
+  "rows": 28354,
+  "train_rows": 19829,
+  "validation_rows": 4556,
+  "test_rows": 3969,
+  "selected": "random_forest",
+  "validation": {
+    "historical_mean": {
+      "mae": 26.9672,
+      "rmse": 43.2151
+    },
+    "queue_formula": {
+      "mae": 5.9639,
+      "rmse": 16.7637
+    },
+    "resource_baseline": {
+      "mae": 6.6206,
+      "rmse": 15.7115
+    },
+    "linear": {
+      "mae": 4.988,
+      "rmse": 11.1467
+    },
+    "tree": {
+      "mae": 4.886,
+      "rmse": 12.0876
+    },
+    "random_forest": {
+      "mae": 4.4752,
+      "rmse": 11.2412
+    }
+  },
+  "test": {
+    "historical_mean": {
+      "mae": 28.968,
+      "rmse": 57.7512
+    },
+    "queue_formula": {
+      "mae": 6.1592,
+      "rmse": 20.917
+    },
+    "resource_baseline": {
+      "mae": 7.0798,
+      "rmse": 18.4047
+    },
+    "linear": {
+      "mae": 5.3431,
+      "rmse": 13.48
+    },
+    "tree": {
+      "mae": 5.5005,
+      "rmse": 16.9736
+    },
+    "random_forest": {
+      "mae": 4.7696,
+      "rmse": 14.2101
+    }
+  },
+  "selected_test_by_category": {
+    "general": {
+      "mae": 2.32,
+      "rmse": 3.7329
+    },
+    "hospital": {
+      "mae": 2.1451,
+      "rmse": 4.2023
+    },
+    "restaurant": {
+      "mae": 16.6507,
+      "rmse": 36.3173
+    },
+    "bank": {
+      "mae": 3.6698,
+      "rmse": 7.0356
+    }
+  },
+  "validation_absolute_error_p90": 11.178245014232628,
+  "version": "synthetic-v1",
+  "warning": "Synthetic accuracy does not establish real-world performance. Simulation does not model all appointment/priority/no-show scenarios."
+}

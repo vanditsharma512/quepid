@@ -1,0 +1,31 @@
+{
+  "name": "queueless-backend",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js",
+    "seed": "node src/seed-cli.js",
+    "demo": "node src/demo.js",
+    "db:inspect": "node src/db/cli.js inspect",
+    "db:migrate": "node src/db/cli.js migrate",
+    "db:verify": "node src/db/cli.js verify",
+    "db:import-fixtures": "node src/db/cli.js fixtures",
+    "db:smoke": "node src/db/live-smoke.js",
+    "db:reset-password": "node src/db/cli.js reset-password",
+    "seed:local": "node src/seed-cli.js"
+  },
+  "optionalDependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1",
+    "qrcode": "^1.5.4"
+  },
+  "dependencies": {
+    "mongodb": "6.12.0"
+  }
+}

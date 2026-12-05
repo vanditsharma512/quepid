@@ -1,0 +1,80 @@
+
+> queueless-backend@0.1.0 test
+> node --test test/*.test.js
+
+TAP version 13
+# Subtest: public discovery and roles; no self-assigned admin; unauthorized access rejected
+ok 1 - public discovery and roles; no self-assigned admin; unauthorized access rejected
+  ---
+  duration_ms: 383.285113
+  type: 'test'
+  ...
+# Subtest: guest remote join, idempotent retry, wrong credential, verified check-in, call/start/complete, analytics
+ok 2 - guest remote join, idempotent retry, wrong credential, verified check-in, call/start/complete, analytics
+  ---
+  duration_ms: 48.916881
+  type: 'test'
+  ...
+# Subtest: registered duplicate blocked; travel adjustment and customer cannot self-prioritize
+ok 3 - registered duplicate blocked; travel adjustment and customer cannot self-prioritize
+  ---
+  duration_ms: 26.728443
+  type: 'test'
+  ...
+# Subtest: hospital authorized priority, doctor matching, emergency bypass and family booking
+ok 4 - hospital authorized priority, doctor matching, emergency bypass and family booking
+  ---
+  duration_ms: 38.688385
+  type: 'test'
+  ...
+# Subtest: restaurant capacity matching, smaller group bypass, cleaning, group-size changes
+ok 5 - restaurant capacity matching, smaller group bypass, cleaning, group-size changes
+  ---
+  duration_ms: 42.702557
+  type: 'test'
+  ...
+# Subtest: bank scoped compatible counters and simultaneous call-next cannot double assign
+ok 6 - bank scoped compatible counters and simultaneous call-next cannot double assign
+  ---
+  duration_ms: 32.692658
+  type: 'test'
+  ...
+# Subtest: pause and resume, capacity, no-show scheduler and holds release resource
+ok 7 - pause and resume, capacity, no-show scheduler and holds release resource
+  ---
+  duration_ms: 24.622185
+  type: 'test'
+  ...
+# Subtest: organization onboarding, custom fields, staff creation, approval, public safe display
+ok 8 - organization onboarding, custom fields, staff creation, approval, public safe display
+  ---
+  duration_ms: 143.690725
+  type: 'test'
+  ...
+# Subtest: appointment reserve and conflicting slots, reschedule, cancel; resource-specific schedule
+ok 9 - appointment reserve and conflicting slots, reschedule, cancel; resource-specific schedule
+  ---
+  duration_ms: 20.531763
+  type: 'test'
+  ...
+# Subtest: real-time SSE invalidation sends change and unauthorized subscription rejected
+ok 10 - real-time SSE invalidation sends change and unauthorized subscription rejected
+  ---
+  duration_ms: 19.011129
+  type: 'test'
+  ...
+# Subtest: JSON store serialized concurrency and persistence across restart
+ok 11 - JSON store serialized concurrency and persistence across restart
+  ---
+  duration_ms: 21.264451
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5340.511575

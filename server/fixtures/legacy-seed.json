@@ -1,0 +1,613 @@
+{
+  "organizations": [
+    {
+      "_id": "000000000000000000000001",
+      "name": "Apex National Bank",
+      "category": "bank",
+      "verificationStatus": "verified"
+    },
+    {
+      "_id": "000000000000000000000008",
+      "name": "Spice Route Bistro",
+      "category": "restaurant",
+      "verificationStatus": "verified"
+    },
+    {
+      "_id": "000000000000000000000016",
+      "name": "MetroCare Multispecialty Clinic",
+      "category": "hospital",
+      "verificationStatus": "verified"
+    },
+    {
+      "_id": "000000000000000000000023",
+      "name": "Civic Seva Kendra",
+      "category": "general",
+      "verificationStatus": "verified"
+    }
+  ],
+  "services": [
+    {
+      "_id": "000000000000000000000003",
+      "organizationId": "000000000000000000000001",
+      "branchId": "000000000000000000000002",
+      "name": "Cash Deposit / Withdrawal",
+      "code": "CASH",
+      "durationDefaults": {
+        "min": 3,
+        "avg": 6,
+        "max": 12
+      }
+    },
+    {
+      "_id": "000000000000000000000004",
+      "organizationId": "000000000000000000000001",
+      "branchId": "000000000000000000000002",
+      "name": "Loan & KYC Advisory",
+      "code": "LOAN",
+      "durationDefaults": {
+        "min": 10,
+        "avg": 20,
+        "max": 35
+      }
+    },
+    {
+      "_id": "000000000000000000000010",
+      "organizationId": "000000000000000000000008",
+      "branchId": "000000000000000000000009",
+      "name": "Dine-In Table",
+      "code": "DIN",
+      "durationDefaults": {
+        "min": 30,
+        "avg": 45,
+        "max": 90
+      }
+    },
+    {
+      "_id": "000000000000000000000011",
+      "organizationId": "000000000000000000000008",
+      "branchId": "000000000000000000000009",
+      "name": "Takeaway Order",
+      "code": "TAKE",
+      "durationDefaults": {
+        "min": 5,
+        "avg": 10,
+        "max": 15
+      }
+    },
+    {
+      "_id": "000000000000000000000018",
+      "organizationId": "000000000000000000000016",
+      "branchId": "000000000000000000000017",
+      "name": "General OPD Consultation",
+      "code": "OPD",
+      "durationDefaults": {
+        "min": 5,
+        "avg": 12,
+        "max": 20
+      }
+    },
+    {
+      "_id": "000000000000000000000019",
+      "organizationId": "000000000000000000000016",
+      "branchId": "000000000000000000000017",
+      "name": "Blood Test & Diagnostics",
+      "code": "LAB",
+      "durationDefaults": {
+        "min": 3,
+        "avg": 8,
+        "max": 15
+      }
+    },
+    {
+      "_id": "000000000000000000000025",
+      "organizationId": "000000000000000000000023",
+      "branchId": "000000000000000000000024",
+      "name": "Document Verification",
+      "code": "DOC",
+      "durationDefaults": {
+        "min": 5,
+        "avg": 10,
+        "max": 20
+      }
+    },
+    {
+      "_id": "000000000000000000000026",
+      "organizationId": "000000000000000000000023",
+      "branchId": "000000000000000000000024",
+      "name": "General Inquiry",
+      "code": "INQ",
+      "durationDefaults": {
+        "min": 2,
+        "avg": 5,
+        "max": 10
+      }
+    }
+  ],
+  "queues": [
+    {
+      "_id": "000000000000000000000005",
+      "organizationId": "000000000000000000000001",
+      "branchId": "000000000000000000000002",
+      "serviceIds": [
+        "000000000000000000000003",
+        "000000000000000000000004"
+      ],
+      "name": "Main Banking Hall",
+      "tokenPrefix": "BANK",
+      "policy": "FIFO",
+      "version": 2,
+      "limits": {
+        "activeLimit": 100,
+        "dailyLimit": 500
+      },
+      "checkInSettings": {
+        "gracePeriodMins": 10,
+        "requirePhysicalCheckIn": true
+      },
+      "status": "open"
+    },
+    {
+      "_id": "000000000000000000000012",
+      "organizationId": "000000000000000000000008",
+      "branchId": "000000000000000000000009",
+      "serviceIds": [
+        "000000000000000000000010",
+        "000000000000000000000011"
+      ],
+      "name": "Host Waitlist",
+      "tokenPrefix": "DIN",
+      "policy": "Resource-based",
+      "version": 2,
+      "limits": {
+        "activeLimit": 100,
+        "dailyLimit": 500
+      },
+      "checkInSettings": {
+        "gracePeriodMins": 10,
+        "requirePhysicalCheckIn": true
+      },
+      "status": "open"
+    },
+    {
+      "_id": "000000000000000000000020",
+      "organizationId": "000000000000000000000016",
+      "branchId": "000000000000000000000017",
+      "serviceIds": [
+        "000000000000000000000018",
+        "000000000000000000000019"
+      ],
+      "name": "Outpatient Queue",
+      "tokenPrefix": "OPD",
+      "policy": "Priority",
+      "version": 3,
+      "limits": {
+        "activeLimit": 100,
+        "dailyLimit": 500
+      },
+      "checkInSettings": {
+        "gracePeriodMins": 10,
+        "requirePhysicalCheckIn": true
+      },
+      "status": "open"
+    },
+    {
+      "_id": "000000000000000000000027",
+      "organizationId": "000000000000000000000023",
+      "branchId": "000000000000000000000024",
+      "serviceIds": [
+        "000000000000000000000025",
+        "000000000000000000000026"
+      ],
+      "name": "Citizen Service Desk",
+      "tokenPrefix": "Q",
+      "policy": "FIFO",
+      "version": 1,
+      "limits": {
+        "activeLimit": 100,
+        "dailyLimit": 500
+      },
+      "checkInSettings": {
+        "gracePeriodMins": 10,
+        "requirePhysicalCheckIn": true
+      },
+      "status": "open"
+    }
+  ],
+  "resources": [
+    {
+      "_id": "000000000000000000000006",
+      "organizationId": "000000000000000000000001",
+      "branchId": "000000000000000000000002",
+      "type": "counter",
+      "name": "Counter 1 (Teller)",
+      "serviceCapabilities": [
+        "000000000000000000000003"
+      ],
+      "capacity": 1,
+      "status": "occupied"
+    },
+    {
+      "_id": "000000000000000000000007",
+      "organizationId": "000000000000000000000001",
+      "branchId": "000000000000000000000002",
+      "type": "counter",
+      "name": "Counter 2 (Advisory)",
+      "serviceCapabilities": [
+        "000000000000000000000003",
+        "000000000000000000000004"
+      ],
+      "capacity": 1,
+      "status": "available"
+    },
+    {
+      "_id": "000000000000000000000013",
+      "organizationId": "000000000000000000000008",
+      "branchId": "000000000000000000000009",
+      "type": "table",
+      "name": "Table 02 (2-Seater)",
+      "serviceCapabilities": [
+        "000000000000000000000010"
+      ],
+      "capacity": 2,
+      "status": "available",
+      "metadata": {
+        "seatingArea": "indoor",
+        "accessible": true
+      }
+    },
+    {
+      "_id": "000000000000000000000014",
+      "organizationId": "000000000000000000000008",
+      "branchId": "000000000000000000000009",
+      "type": "table",
+      "name": "Table 05 (4-Seater)",
+      "serviceCapabilities": [
+        "000000000000000000000010"
+      ],
+      "capacity": 4,
+      "status": "occupied",
+      "metadata": {
+        "seatingArea": "indoor",
+        "accessible": false
+      }
+    },
+    {
+      "_id": "000000000000000000000015",
+      "organizationId": "000000000000000000000008",
+      "branchId": "000000000000000000000009",
+      "type": "counter",
+      "name": "Takeaway Counter",
+      "serviceCapabilities": [
+        "000000000000000000000011"
+      ],
+      "capacity": 1,
+      "status": "available"
+    },
+    {
+      "_id": "000000000000000000000021",
+      "organizationId": "000000000000000000000016",
+      "branchId": "000000000000000000000017",
+      "type": "doctor",
+      "name": "Dr. Ananya Rao",
+      "serviceCapabilities": [
+        "000000000000000000000018"
+      ],
+      "capacity": 1,
+      "status": "occupied"
+    },
+    {
+      "_id": "000000000000000000000022",
+      "organizationId": "000000000000000000000016",
+      "branchId": "000000000000000000000017",
+      "type": "technician",
+      "name": "Lab Bay 1",
+      "serviceCapabilities": [
+        "000000000000000000000019"
+      ],
+      "capacity": 1,
+      "status": "available"
+    },
+    {
+      "_id": "000000000000000000000028",
+      "organizationId": "000000000000000000000023",
+      "branchId": "000000000000000000000024",
+      "type": "counter",
+      "name": "Service Desk 1",
+      "serviceCapabilities": [
+        "000000000000000000000025",
+        "000000000000000000000026"
+      ],
+      "capacity": 1,
+      "status": "available"
+    }
+  ],
+  "counters": [
+    {
+      "_id": "000000000000000000000029",
+      "organizationId": "000000000000000000000001",
+      "queueId": "000000000000000000000005",
+      "operatingDate": "2026-12-05",
+      "seq": 2
+    },
+    {
+      "_id": "000000000000000000000030",
+      "organizationId": "000000000000000000000008",
+      "queueId": "000000000000000000000012",
+      "operatingDate": "2026-12-05",
+      "seq": 2
+    },
+    {
+      "_id": "000000000000000000000031",
+      "organizationId": "000000000000000000000016",
+      "queueId": "000000000000000000000020",
+      "operatingDate": "2026-12-05",
+      "seq": 3
+    },
+    {
+      "_id": "000000000000000000000032",
+      "organizationId": "000000000000000000000023",
+      "queueId": "000000000000000000000027",
+      "operatingDate": "2026-12-05",
+      "seq": 1
+    }
+  ],
+  "tokens": [
+    {
+      "_id": "000000000000000000000033",
+      "tokenNumber": "BANK-001",
+      "operatingDate": "2026-12-05",
+      "organizationId": "000000000000000000000001",
+      "branchId": "000000000000000000000002",
+      "queueId": "000000000000000000000005",
+      "serviceId": "000000000000000000000003",
+      "category": "bank",
+      "status": "in_service",
+      "priority": "normal",
+      "joinMethod": "walk_in",
+      "joinTime": "2026-12-05T05:50:00.000Z",
+      "checkInTime": "2026-12-05T05:50:00.000Z",
+      "serviceStartTime": "2026-12-05T05:57:00.000Z",
+      "assignedResourceId": "000000000000000000000006",
+      "metadata": {
+        "customerName": "Aarav Patel",
+        "serviceSubtype": "Cash Deposit"
+      },
+      "prediction": {
+        "minutes": 0,
+        "lower": 0,
+        "upper": 0,
+        "modelVersion": "v1-baseline"
+      }
+    },
+    {
+      "_id": "000000000000000000000034",
+      "tokenNumber": "BANK-002",
+      "operatingDate": "2026-12-05",
+      "organizationId": "000000000000000000000001",
+      "branchId": "000000000000000000000002",
+      "queueId": "000000000000000000000005",
+      "serviceId": "000000000000000000000004",
+      "category": "bank",
+      "status": "checked_in",
+      "priority": "normal",
+      "joinMethod": "remote",
+      "joinTime": "2026-12-05T05:54:00.000Z",
+      "checkInTime": "2026-12-05T05:58:00.000Z",
+      "metadata": {
+        "customerName": "Meera Iyer",
+        "serviceSubtype": "Home Loan Inquiry"
+      },
+      "prediction": {
+        "minutes": 8,
+        "lower": 5,
+        "upper": 12,
+        "modelVersion": "v1-baseline"
+      }
+    },
+    {
+      "_id": "000000000000000000000035",
+      "tokenNumber": "DIN-001",
+      "operatingDate": "2026-12-05",
+      "organizationId": "000000000000000000000008",
+      "branchId": "000000000000000000000009",
+      "queueId": "000000000000000000000012",
+      "serviceId": "000000000000000000000010",
+      "category": "restaurant",
+      "status": "in_service",
+      "priority": "normal",
+      "joinMethod": "walk_in",
+      "joinTime": "2026-12-05T05:25:00.000Z",
+      "checkInTime": "2026-12-05T05:25:00.000Z",
+      "serviceStartTime": "2026-12-05T05:35:00.000Z",
+      "assignedResourceId": "000000000000000000000014",
+      "metadata": {
+        "customerName": "Rohan Joshi",
+        "partySize": 4,
+        "seatingPreference": "indoor"
+      },
+      "prediction": {
+        "minutes": 0,
+        "lower": 0,
+        "upper": 0,
+        "modelVersion": "v1-baseline"
+      }
+    },
+    {
+      "_id": "000000000000000000000036",
+      "tokenNumber": "DIN-002",
+      "operatingDate": "2026-12-05",
+      "organizationId": "000000000000000000000008",
+      "branchId": "000000000000000000000009",
+      "queueId": "000000000000000000000012",
+      "serviceId": "000000000000000000000010",
+      "category": "restaurant",
+      "status": "waiting_remote",
+      "priority": "normal",
+      "joinMethod": "remote",
+      "joinTime": "2026-12-05T05:56:00.000Z",
+      "metadata": {
+        "customerName": "Kabir Verma",
+        "partySize": 4,
+        "seatingPreference": "indoor",
+        "accessibleSeating": false,
+        "travelDurationMins": 10
+      },
+      "prediction": {
+        "minutes": 22,
+        "lower": 18,
+        "upper": 30,
+        "modelVersion": "v1-baseline"
+      }
+    },
+    {
+      "_id": "000000000000000000000037",
+      "tokenNumber": "OPD-001",
+      "operatingDate": "2026-12-05",
+      "organizationId": "000000000000000000000016",
+      "branchId": "000000000000000000000017",
+      "queueId": "000000000000000000000020",
+      "serviceId": "000000000000000000000018",
+      "category": "hospital",
+      "status": "in_service",
+      "priority": "normal",
+      "joinMethod": "walk_in",
+      "joinTime": "2026-12-05T05:42:00.000Z",
+      "checkInTime": "2026-12-05T05:42:00.000Z",
+      "serviceStartTime": "2026-12-05T05:54:00.000Z",
+      "assignedResourceId": "000000000000000000000021",
+      "metadata": {
+        "patientName": "Karan Mehta"
+      },
+      "prediction": {
+        "minutes": 0,
+        "lower": 0,
+        "upper": 0,
+        "modelVersion": "v1-baseline"
+      }
+    },
+    {
+      "_id": "000000000000000000000038",
+      "tokenNumber": "OPD-002",
+      "operatingDate": "2026-12-05",
+      "organizationId": "000000000000000000000016",
+      "branchId": "000000000000000000000017",
+      "queueId": "000000000000000000000020",
+      "serviceId": "000000000000000000000018",
+      "category": "hospital",
+      "status": "checked_in",
+      "priority": "normal",
+      "joinMethod": "remote",
+      "joinTime": "2026-12-05T05:48:00.000Z",
+      "checkInTime": "2026-12-05T05:55:00.000Z",
+      "metadata": {
+        "patientName": "Nikhil Verma"
+      },
+      "prediction": {
+        "minutes": 18,
+        "lower": 14,
+        "upper": 24,
+        "modelVersion": "v1-baseline"
+      }
+    },
+    {
+      "_id": "000000000000000000000039",
+      "tokenNumber": "OPD-003",
+      "operatingDate": "2026-12-05",
+      "organizationId": "000000000000000000000016",
+      "branchId": "000000000000000000000017",
+      "queueId": "000000000000000000000020",
+      "serviceId": "000000000000000000000018",
+      "category": "hospital",
+      "status": "checked_in",
+      "priority": "priority",
+      "joinMethod": "walk_in",
+      "joinTime": "2026-12-05T05:57:00.000Z",
+      "checkInTime": "2026-12-05T05:57:00.000Z",
+      "metadata": {
+        "patientName": "Mrs. Shanti Devi",
+        "priorityReason": "Senior Citizen"
+      },
+      "prediction": {
+        "minutes": 6,
+        "lower": 4,
+        "upper": 10,
+        "modelVersion": "v1-baseline"
+      }
+    },
+    {
+      "_id": "000000000000000000000040",
+      "tokenNumber": "Q-001",
+      "operatingDate": "2026-12-05",
+      "organizationId": "000000000000000000000023",
+      "branchId": "000000000000000000000024",
+      "queueId": "000000000000000000000027",
+      "serviceId": "000000000000000000000025",
+      "category": "general",
+      "status": "checked_in",
+      "priority": "normal",
+      "joinMethod": "qr",
+      "joinTime": "2026-12-05T05:55:00.000Z",
+      "checkInTime": "2026-12-05T05:55:00.000Z",
+      "metadata": {
+        "applicantName": "Sneha Kulkarni",
+        "customFields": {
+          "purpose": "Address Proof Attestation"
+        }
+      },
+      "prediction": {
+        "minutes": 10,
+        "lower": 7,
+        "upper": 14,
+        "modelVersion": "v1-baseline"
+      }
+    }
+  ],
+  "queueevents": [],
+  "branches": [
+    {
+      "_id": "000000000000000000000002",
+      "organizationId": "000000000000000000000001",
+      "name": "MG Road Branch",
+      "address": "MG Road, Bengaluru",
+      "hours": {
+        "open": "09:30",
+        "close": "16:30"
+      },
+      "timezone": "Asia/Kolkata"
+    },
+    {
+      "_id": "000000000000000000000009",
+      "organizationId": "000000000000000000000008",
+      "name": "Indiranagar",
+      "address": "100 Feet Rd, Bengaluru",
+      "hours": {
+        "open": "11:00",
+        "close": "23:00"
+      },
+      "timezone": "Asia/Kolkata"
+    },
+    {
+      "_id": "000000000000000000000017",
+      "organizationId": "000000000000000000000016",
+      "name": "Jayanagar Clinic",
+      "address": "4th Block, Bengaluru",
+      "hours": {
+        "open": "08:00",
+        "close": "21:00"
+      },
+      "timezone": "Asia/Kolkata"
+    },
+    {
+      "_id": "000000000000000000000024",
+      "organizationId": "000000000000000000000023",
+      "name": "Banashankari Hub",
+      "address": "BSK 2nd Stage, Bengaluru",
+      "hours": {
+        "open": "10:00",
+        "close": "18:00"
+      },
+      "timezone": "Asia/Kolkata"
+    }
+  ],
+  "users": []
+}

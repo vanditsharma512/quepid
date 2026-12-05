@@ -1,0 +1,120 @@
+{
+  "sourceDatabase": "bundled synthetic fixture",
+  "sourceCounts": {
+    "organizations": 4,
+    "services": 8,
+    "queues": 4,
+    "resources": 8,
+    "counters": 4,
+    "tokens": 8,
+    "queueevents": 0,
+    "branches": 4,
+    "users": 0
+  }
+}
+{
+  "operation": "fixtures",
+  "dryRun": true,
+  "sourceCounts": {
+    "organizations": 4,
+    "services": 8,
+    "queues": 4,
+    "resources": 8,
+    "counters": 4,
+    "tokens": 8,
+    "queueevents": 0,
+    "branches": 4,
+    "users": 0
+  },
+  "counts": {
+    "users": 10,
+    "customerProfiles": 0,
+    "organizations": 4,
+    "branches": 4,
+    "categories": 0,
+    "categoryTemplates": 0,
+    "departments": 4,
+    "services": 15,
+    "queues": 11,
+    "resources": 17,
+    "tokens": 8,
+    "counters": 4,
+    "appointments": 0,
+    "visits": 0,
+    "queueEvents": 8,
+    "predictions": 0,
+    "notifications": 0,
+    "auditLogs": 0,
+    "feedback": 0,
+    "modelMetadata": 0,
+    "idempotency": 0,
+    "sessions": 0
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "code": "IMPORTED_TOKEN_STAFF_ONLY_NO_GUEST_CREDENTIAL",
+      "id": "000000000000000000000033"
+    },
+    {
+      "code": "IMPORTED_TOKEN_STAFF_ONLY_NO_GUEST_CREDENTIAL",
+      "id": "000000000000000000000034"
+    },
+    {
+      "code": "IMPORTED_TOKEN_STAFF_ONLY_NO_GUEST_CREDENTIAL",
+      "id": "000000000000000000000035"
+    },
+    {
+      "code": "IMPORTED_TOKEN_STAFF_ONLY_NO_GUEST_CREDENTIAL",
+      "id": "000000000000000000000036"
+    },
+    {
+      "code": "IMPORTED_TOKEN_STAFF_ONLY_NO_GUEST_CREDENTIAL",
+      "id": "000000000000000000000037"
+    },
+    {
+      "code": "IMPORTED_TOKEN_STAFF_ONLY_NO_GUEST_CREDENTIAL",
+      "id": "000000000000000000000038"
+    },
+    {
+      "code": "IMPORTED_TOKEN_STAFF_ONLY_NO_GUEST_CREDENTIAL",
+      "id": "000000000000000000000039"
+    },
+    {
+      "code": "IMPORTED_TOKEN_STAFF_ONLY_NO_GUEST_CREDENTIAL",
+      "id": "000000000000000000000040"
+    }
+  ],
+  "fixture": true,
+  "coverage": [
+    {
+      "branchId": "000000000000000000000002",
+      "category": "bank",
+      "missingServices": [],
+      "unservedServices": [],
+      "unqueuedServices": []
+    },
+    {
+      "branchId": "000000000000000000000009",
+      "category": "restaurant",
+      "missingServices": [],
+      "unservedServices": [],
+      "unqueuedServices": []
+    },
+    {
+      "branchId": "000000000000000000000017",
+      "category": "hospital",
+      "missingServices": [],
+      "unservedServices": [],
+      "unqueuedServices": []
+    },
+    {
+      "branchId": "000000000000000000000024",
+      "category": "general",
+      "missingServices": [],
+      "unservedServices": [],
+      "unqueuedServices": []
+    }
+  ]
+}
+Read-only preview. Nothing written.
